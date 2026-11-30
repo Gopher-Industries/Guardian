@@ -50,14 +50,11 @@ class ArchivedPatientListAdapter(
         holder.patientName.text = "${model.firstName} ${model.middleName} ${model.lastName}"
         updateStatusIndicator(holder.statusIndicator, model.status)
         holder.bind(model, isArchivedList)
-        Log.d("PatientListAdapter", "Patient ID: " + model.patientId)
         holder.patientItem.setOnClickListener { view: View? ->
             val sharedPreferences = context.getSharedPreferences("MY_PREF", Context.MODE_PRIVATE)
             val role = sharedPreferences.getInt("login_role", -1)
             if (0 == role || -1 == role) {
-                Log.d("PatientListAdapter", "Before toggle: " + model.status)
                 model.examinePatient()
-                Log.d("PatientListAdapter", "After toggle: " + model.status)
                 updateStatusIndicator(holder.statusIndicator, model.status)
                 notifyItemChanged(position)
                 val intent = Intent(context, PatientProfileActivity::class.java)

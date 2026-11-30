@@ -21,11 +21,8 @@ class MainActivity : BaseActivity() {
         FirebaseMessaging.getInstance()
             .token
             .addOnCompleteListener { task: Task<String?> ->
-                if (task.isSuccessful) {
-                    val token = task.result
-                    Log.d("FCM Token", token ?: "Token is null")
-                } else {
-                    Log.w("MainActivity", "Fetching FCM registration token failed", task.exception)
+                if (!task.isSuccessful) {
+                    Log.w("MainActivity", "Fetching FCM registration token failed")
                 }
             }
     }

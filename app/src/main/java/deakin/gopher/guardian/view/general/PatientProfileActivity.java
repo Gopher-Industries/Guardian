@@ -42,7 +42,6 @@ public class PatientProfileActivity extends BaseActivity {
 
     final NavigationView navigationView = findViewById(R.id.nav_view);
     final String patientId = intent.getStringExtra("patientId");
-    Log.d("PatientProfileActivity", "Patient ID: " + patientId);
 
     assert patientId != null;
     final PatientProfileAdapter viewPagerAdapter =
