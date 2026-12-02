@@ -40,6 +40,7 @@ class TasksListActivity : AppCompatActivity() {
     private var taskListAdapter: TaskListAdapter? = null
     private var firebaseQuery: Query? = null
     private var overviewCardview: CardView? = null
+
     private lateinit var plusButton: ImageButton
     private lateinit var progressTextView: TextView
     private lateinit var recyclerView: RecyclerView
@@ -72,8 +73,17 @@ class TasksListActivity : AppCompatActivity() {
         val navigationView: NavigationView = findViewById(R.id.nav_view)
         val taskListMenuBtn: ImageView = findViewById(R.id.task_list_manu_button)
         val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
+
         val navigationService = NavigationService(this)
         val canAddTasks = currentUser.role == Role.Caretaker
+
+        // Use the common drawer implementation
+        DrawerNavigationHelper.bindStandardDrawer(
+            this,
+            drawerLayout,
+            navigationView,
+            taskListMenuBtn,
+        )
 
         plusButton = findViewById(R.id.imageView62)
         progressTextView = findViewById(R.id.task_progress_text)
@@ -126,6 +136,7 @@ class TasksListActivity : AppCompatActivity() {
         }
 
         overviewCardview = findViewById(R.id.task_list_task_overview)
+
         val taskSearchView: SearchView = findViewById(R.id.task_list_searchView)
         val addTaskButton: Button = findViewById(R.id.add_task_button)
         val addItemLayout: View = findViewById(R.id.add_item_layout)
@@ -334,6 +345,7 @@ class TasksListActivity : AppCompatActivity() {
                     val taskList = mutableListOf<Task>()
                     for (taskSnapshot in dataSnapshot.children) {
                         val task = taskSnapshot.getValue(Task::class.java)
+
                         if (task != null) {
                             if (task.taskId.isBlank()) {
                                 task.taskId = taskSnapshot.key.orEmpty()
