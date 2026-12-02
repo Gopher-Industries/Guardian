@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                             DoctorProfileScreen(
                                 onBack = {
                                     navController.popBackStack()
-                                }
+                                },
                             )
                         }
                         // 6. Medical summary for William S
@@ -60,7 +60,7 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onViewActivityLog = {
                                     navController.navigate("patient_report")
-                                }
+                                },
                             )
                         }
 

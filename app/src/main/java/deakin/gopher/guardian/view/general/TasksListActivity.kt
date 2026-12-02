@@ -13,6 +13,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
+import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
@@ -34,10 +35,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
-import androidx.core.view.GravityCompat
 
 class TasksListActivity : AppCompatActivity() {
-
     private var taskListAdapter: TaskListAdapter? = null
     private var firebaseQuery: Query? = null
     private var overviewCardview: CardView? = null
@@ -83,7 +82,7 @@ class TasksListActivity : AppCompatActivity() {
             this,
             drawerLayout,
             navigationView,
-            taskListMenuBtn
+            taskListMenuBtn,
         )
 
         plusButton = findViewById(R.id.imageView62)
@@ -174,7 +173,7 @@ class TasksListActivity : AppCompatActivity() {
                     filterAndDisplayTasks()
                     return true
                 }
-            }
+            },
         )
 
         loadTasks()
@@ -342,9 +341,7 @@ class TasksListActivity : AppCompatActivity() {
         firebaseQuery = FirebaseDatabase.getInstance().reference.child("caretaker_tasks")
         firebaseQuery?.addListenerForSingleValueEvent(
             object : ValueEventListener {
-
                 override fun onDataChange(dataSnapshot: DataSnapshot) {
-
                     val taskList = mutableListOf<Task>()
                     for (taskSnapshot in dataSnapshot.children) {
                         val task = taskSnapshot.getValue(Task::class.java)
@@ -369,7 +366,7 @@ class TasksListActivity : AppCompatActivity() {
                 override fun onCancelled(databaseError: DatabaseError) {
                     showErrorState("Failed to load tasks: ${databaseError.message}")
                 }
-            }
+            },
         )
     }
 }

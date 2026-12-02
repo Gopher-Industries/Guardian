@@ -13,7 +13,6 @@ import androidx.compose.ui.unit.sp
 import deakin.gopher.guardian.view.theme.GuardianTheme
 
 class DoctorListActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -22,11 +21,11 @@ class DoctorListActivity : ComponentActivity() {
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Text(
                         text = "Doctors List",
-                        fontSize = 26.sp
+                        fontSize = 26.sp,
                     )
                 }
             }

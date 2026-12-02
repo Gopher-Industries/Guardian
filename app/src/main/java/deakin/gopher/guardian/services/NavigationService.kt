@@ -25,7 +25,6 @@ import deakin.gopher.guardian.view.patient.PatientLogsActivity
 import deakin.gopher.guardian.view.patient.dailyreport.DailyReportActivity
 
 class NavigationService(private val activity: Activity) {
-
     fun toHomeScreenForRole(role: Role) {
         val intent =
             when (role) {
@@ -37,7 +36,7 @@ class NavigationService(private val activity: Activity) {
 
         intent.flags =
             Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+            Intent.FLAG_ACTIVITY_CLEAR_TASK
 
         activity.startActivity(intent)
         activity.finish()
@@ -53,7 +52,7 @@ class NavigationService(private val activity: Activity) {
         val intent = Intent(activity, Setting::class.java)
         intent.flags =
             Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
 
         activity.startActivity(intent)
     }
@@ -71,7 +70,7 @@ class NavigationService(private val activity: Activity) {
         val intent = Intent(activity, LoginActivity::class.java)
         intent.flags =
             Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+            Intent.FLAG_ACTIVITY_CLEAR_TASK
 
         activity.startActivity(intent)
         activity.finish()
@@ -81,7 +80,7 @@ class NavigationService(private val activity: Activity) {
         val intent = Intent(activity, PatientListActivity::class.java)
         intent.flags =
             Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
 
         activity.startActivity(intent)
     }
@@ -154,7 +153,7 @@ class NavigationService(private val activity: Activity) {
         val intent = Intent(activity, TasksListActivity::class.java)
         intent.flags =
             Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
 
         activity.startActivity(intent)
     }
@@ -163,7 +162,7 @@ class NavigationService(private val activity: Activity) {
         val intent = Intent(activity, TaskAddActivity::class.java)
         intent.flags =
             Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
 
         activity.startActivity(intent)
     }

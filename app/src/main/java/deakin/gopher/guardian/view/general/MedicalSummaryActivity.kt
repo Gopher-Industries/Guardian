@@ -7,7 +7,6 @@ import androidx.activity.compose.setContent
 import deakin.gopher.guardian.MedicalSummaryScreen
 
 class MedicalSummaryActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -24,18 +23,18 @@ class MedicalSummaryActivity : ComponentActivity() {
 
                     assignIntent.putExtra(
                         AssignNurseActivity.EXTRA_PATIENT_ID,
-                        patientId
+                        patientId,
                     )
 
                     assignIntent.putExtra(
                         AssignNurseActivity.EXTRA_PATIENT_NAME,
-                        patientName
+                        patientName,
                     )
 
                     startActivity(assignIntent)
                 },
                 onViewActivityLog = {
-                }
+                },
             )
         }
     }

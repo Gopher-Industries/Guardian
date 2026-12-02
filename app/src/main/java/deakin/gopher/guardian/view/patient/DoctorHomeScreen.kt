@@ -1,7 +1,6 @@
 package deakin.gopher.guardian
 
 import android.widget.Toast
-import androidx.compose.material3.Button
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -34,7 +34,6 @@ import deakin.gopher.guardian.model.login.SessionManager
 
 @Composable
 fun DoctorHomeScreen(navController: NavHostController) {
-
     val context = LocalContext.current
     val currentUser = SessionManager.getCurrentUser()
 
@@ -44,7 +43,6 @@ fun DoctorHomeScreen(navController: NavHostController) {
                 .fillMaxSize()
                 .background(Color.White),
     ) {
-
         // Doctor's photo
         Image(
             painter = painterResource(id = R.drawable.dr_photo),
@@ -78,7 +76,6 @@ fun DoctorHomeScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-
             // First row
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -117,12 +114,12 @@ fun DoctorHomeScreen(navController: NavHostController) {
                         Toast.makeText(
                             navController.context,
                             "PROFILE CLICKED",
-                            Toast.LENGTH_SHORT
+                            Toast.LENGTH_SHORT,
                         ).show()
 
                         navController.navigate("doctor_profile")
                     },
-                    modifier = Modifier.size(130.dp)
+                    modifier = Modifier.size(130.dp),
                 ) {
                     Text("PROFILE")
                 }
@@ -146,9 +143,10 @@ fun HomeCard(
             Modifier
                 .size(130.dp)
                 .clickable { onClick() },
-        colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF4BA4E0)
-        ),
+        colors =
+            CardDefaults.cardColors(
+                containerColor = Color(0xFF4BA4E0),
+            ),
         shape = RoundedCornerShape(16.dp),
     ) {
         Column(

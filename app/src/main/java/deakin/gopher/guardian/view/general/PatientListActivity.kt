@@ -434,6 +434,7 @@ class PatientListActivity : BaseActivity() {
             }
         }
     }
+
     private fun readError(errorBody: String?): String? {
         if (errorBody.isNullOrBlank()) {
             return null

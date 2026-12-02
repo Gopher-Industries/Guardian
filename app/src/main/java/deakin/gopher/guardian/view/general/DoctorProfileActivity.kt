@@ -7,7 +7,6 @@ import deakin.gopher.guardian.DoctorProfileScreen
 import deakin.gopher.guardian.view.theme.GuardianTheme
 
 class DoctorProfileActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -16,7 +15,7 @@ class DoctorProfileActivity : ComponentActivity() {
                 DoctorProfileScreen(
                     onBack = {
                         finish()
-                    }
+                    },
                 )
             }
         }

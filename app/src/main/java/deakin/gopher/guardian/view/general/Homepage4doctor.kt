@@ -46,7 +46,7 @@ class Homepage4doctor : AppCompatActivity() {
 
         doctorsListButton.setOnClickListener {
             startActivity(
-                Intent(this, DoctorListActivity::class.java)
+                Intent(this, DoctorListActivity::class.java),
             )
         }
 
@@ -55,13 +55,13 @@ class Homepage4doctor : AppCompatActivity() {
 
         assignPatientButton.setOnClickListener {
             startActivity(
-                Intent(this, AssignNurseActivity::class.java)
+                Intent(this, AssignNurseActivity::class.java),
             )
         }
 
         myPatientsButton.setOnClickListener {
             startActivity(
-                Intent(this, PatientListActivity::class.java)
+                Intent(this, PatientListActivity::class.java),
             )
         }
 
@@ -73,12 +73,12 @@ class Homepage4doctor : AppCompatActivity() {
 
             intent.putExtra(
                 "patientId",
-                ""
+                "",
             )
 
             intent.putExtra(
                 "patientName",
-                "William"
+                "William",
             )
 
             startActivity(intent)
@@ -87,7 +87,7 @@ class Homepage4doctor : AppCompatActivity() {
 
         profileButton.setOnClickListener {
             startActivity(
-                Intent(this, DoctorProfileActivity::class.java)
+                Intent(this, DoctorProfileActivity::class.java),
             )
         }
     }

@@ -1,6 +1,6 @@
 package deakin.gopher.guardian
 
-import android.content.Intent
+import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,11 +32,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import android.app.Activity
-import androidx.navigation.NavHostController
-import deakin.gopher.guardian.view.general.AssignNurseActivity
-import deakin.gopher.guardian.view.patient.PatientLogsActivity
-
 
 @Composable
 fun MedicalSummaryScreen(
@@ -172,7 +167,8 @@ fun MedicalSummaryScreen(
                         .size(28.dp)
                         .clickable {
                             (context as? Activity)?.finish()
-                        }            )
+                        },
+            )
         }
     }
 }
