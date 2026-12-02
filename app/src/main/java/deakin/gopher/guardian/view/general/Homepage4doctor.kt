@@ -59,9 +59,6 @@ class Homepage4doctor : AppCompatActivity() {
             )
         }
 
-        val myPatientsButton: Button =
-            findViewById(R.id.myPatientsButton_doctor)
-
         myPatientsButton.setOnClickListener {
             startActivity(
                 Intent(this, PatientListActivity::class.java)
