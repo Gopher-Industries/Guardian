@@ -191,7 +191,7 @@ public class UploadPhoto extends BaseActivity {
                     .getDownloadUrl()
                     .addOnSuccessListener(
                         uri -> {
-                            Log.i("UploadPhoto", "Image uploaded successfully");
+                          Log.i("UploadPhoto", "Image uploaded successfully");
                         })
                     .addOnFailureListener(Throwable::printStackTrace))
         .addOnFailureListener(Throwable::printStackTrace);

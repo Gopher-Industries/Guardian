@@ -56,7 +56,7 @@ public class ArchivedPatientListActivity extends BaseActivity {
 
           @Override
           public void onCancelled(@NonNull DatabaseError databaseError) {
-              Log.e("FirebaseTest", "Error fetching data");
+            Log.e("FirebaseTest", "Error fetching data");
           }
         });
     final FirebaseRecyclerOptions<PatientOldArchive> options =

@@ -3,11 +3,11 @@ package deakin.gopher.guardian.model.login
 import android.content.Context
 import android.content.SharedPreferences
 import android.security.keystore.UserNotAuthenticatedException
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
 import com.google.gson.Gson
 import deakin.gopher.guardian.model.register.User
 import java.lang.reflect.Type
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 
 object SessionManager {
     private const val PREF_NAME = "EncryptedLoginPref"
@@ -21,17 +21,19 @@ object SessionManager {
     private lateinit var editor: SharedPreferences.Editor
 
     fun init(context: Context) {
-        val masterKey = MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
+        val masterKey =
+            MasterKey.Builder(context)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
 
-        pref = EncryptedSharedPreferences.create(
-            context,
-            PREF_NAME,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
+        pref =
+            EncryptedSharedPreferences.create(
+                context,
+                PREF_NAME,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+            )
 
         context.deleteSharedPreferences(OLD_PREF_NAME)
 

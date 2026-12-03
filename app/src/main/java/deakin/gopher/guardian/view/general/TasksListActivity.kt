@@ -207,7 +207,6 @@ class TasksListActivity : AppCompatActivity() {
                         showSuccessState()
                         filterAndDisplayTasks()
                         Log.d("TasksList", "Adapter item count: ${taskListAdapter?.itemCount}")
-
                     }
                 } else {
                     Log.w("TasksListActivity", "Backend GET tasks returned ${response.code()}, falling back to Firebase if available")
