@@ -1,203 +1,207 @@
+import api from "./api";
+
+// Base path for billing endpoints. To be confirmed with the backend billing team.
+const BILLING_PATH = "/billing";
 
 const mockInvoices = [
   {
-    id: '1',
-    invoiceNumber: 'INV-2024-001',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "1",
+    invoiceNumber: "INV-2024-001",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-01-05',
-    dueDate: '2024-02-05',
-    status: 'Paid',
-    organizationName: 'Guardian Health Org',
-    paidDate: '2024-01-28',
+    issueDate: "2024-01-05",
+    dueDate: "2024-02-05",
+    status: "Paid",
+    organizationName: "Guardian Health Org",
+    paidDate: "2024-01-28",
   },
   {
-    id: '2',
-    invoiceNumber: 'INV-2024-002',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "2",
+    invoiceNumber: "INV-2024-002",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-02-05',
-    dueDate: '2024-03-05',
-    status: 'Paid',
-    organizationName: 'Guardian Health Org',
-    paidDate: '2024-02-25',
+    issueDate: "2024-02-05",
+    dueDate: "2024-03-05",
+    status: "Paid",
+    organizationName: "Guardian Health Org",
+    paidDate: "2024-02-25",
   },
   {
-    id: '3',
-    invoiceNumber: 'INV-2024-003',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "3",
+    invoiceNumber: "INV-2024-003",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-03-05',
-    dueDate: '2024-04-05',
-    status: 'Paid',
-    organizationName: 'Guardian Health Org',
-    paidDate: '2024-03-30',
+    issueDate: "2024-03-05",
+    dueDate: "2024-04-05",
+    status: "Paid",
+    organizationName: "Guardian Health Org",
+    paidDate: "2024-03-30",
   },
   {
-    id: '4',
-    invoiceNumber: 'INV-2024-004',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "4",
+    invoiceNumber: "INV-2024-004",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-04-05',
-    dueDate: '2024-05-05',
-    status: 'Paid',
-    organizationName: 'Guardian Health Org',
-    paidDate: '2024-04-28',
+    issueDate: "2024-04-05",
+    dueDate: "2024-05-05",
+    status: "Paid",
+    organizationName: "Guardian Health Org",
+    paidDate: "2024-04-28",
   },
   {
-    id: '5',
-    invoiceNumber: 'INV-2024-005',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "5",
+    invoiceNumber: "INV-2024-005",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-05-05',
-    dueDate: '2024-06-05',
-    status: 'Paid',
-    organizationName: 'Guardian Health Org',
-    paidDate: '2024-05-30',
+    issueDate: "2024-05-05",
+    dueDate: "2024-06-05",
+    status: "Paid",
+    organizationName: "Guardian Health Org",
+    paidDate: "2024-05-30",
   },
   {
-    id: '6',
-    invoiceNumber: 'INV-2024-006',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "6",
+    invoiceNumber: "INV-2024-006",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-06-05',
-    dueDate: '2024-07-05',
-    status: 'Paid',
-    organizationName: 'Guardian Health Org',
-    paidDate: '2024-06-28',
+    issueDate: "2024-06-05",
+    dueDate: "2024-07-05",
+    status: "Paid",
+    organizationName: "Guardian Health Org",
+    paidDate: "2024-06-28",
   },
   {
-    id: '7',
-    invoiceNumber: 'INV-2024-007',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "7",
+    invoiceNumber: "INV-2024-007",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-07-05',
-    dueDate: '2024-08-05',
-    status: 'Pending',
-    organizationName: 'Guardian Health Org',
+    issueDate: "2024-07-05",
+    dueDate: "2024-08-05",
+    status: "Pending",
+    organizationName: "Guardian Health Org",
   },
   {
-    id: '8',
-    invoiceNumber: 'INV-2024-008',
-    description: 'API usage charges - Additional requests',
+    id: "8",
+    invoiceNumber: "INV-2024-008",
+    description: "API usage charges - Additional requests",
     amount: 250.0,
-    issueDate: '2024-07-10',
-    dueDate: '2024-08-10',
-    status: 'Pending',
-    organizationName: 'Guardian Health Org',
+    issueDate: "2024-07-10",
+    dueDate: "2024-08-10",
+    status: "Pending",
+    organizationName: "Guardian Health Org",
   },
   {
-    id: '9',
-    invoiceNumber: 'INV-2024-009',
-    description: 'Monthly subscription - Guardian Monitor',
+    id: "9",
+    invoiceNumber: "INV-2024-009",
+    description: "Monthly subscription - Guardian Monitor",
     amount: 1500.0,
-    issueDate: '2024-08-05',
-    dueDate: '2024-09-05',
-    status: 'Overdue',
-    organizationName: 'Guardian Health Org',
+    issueDate: "2024-08-05",
+    dueDate: "2024-09-05",
+    status: "Overdue",
+    organizationName: "Guardian Health Org",
   },
   {
-    id: '10',
-    invoiceNumber: 'INV-2024-010',
-    description: 'Support package upgrade',
+    id: "10",
+    invoiceNumber: "INV-2024-010",
+    description: "Support package upgrade",
     amount: 500.0,
-    issueDate: '2024-08-15',
-    dueDate: '2024-09-15',
-    status: 'Pending',
-    organizationName: 'Guardian Health Org',
+    issueDate: "2024-08-15",
+    dueDate: "2024-09-15",
+    status: "Pending",
+    organizationName: "Guardian Health Org",
   },
   {
-    id: '11',
-    invoiceNumber: 'INV-2024-011',
-    description: 'Custom development - Report module',
+    id: "11",
+    invoiceNumber: "INV-2024-011",
+    description: "Custom development - Report module",
     amount: 2000.0,
-    issueDate: '2024-08-20',
-    dueDate: '2024-09-20',
-    status: 'Pending',
-    organizationName: 'Guardian Health Org',
+    issueDate: "2024-08-20",
+    dueDate: "2024-09-20",
+    status: "Pending",
+    organizationName: "Guardian Health Org",
   },
 ];
 
 const mockPaymentHistory = [
   {
-    id: '1',
-    invoiceNumber: 'INV-2024-006',
-    description: 'Monthly subscription payment',
+    id: "1",
+    invoiceNumber: "INV-2024-006",
+    description: "Monthly subscription payment",
     amount: 1500.0,
-    date: '2024-06-28',
-    status: 'Paid',
-    paymentMethod: 'Credit Card',
-    transactionId: 'TXN-2024-006001',
+    date: "2024-06-28",
+    status: "Paid",
+    paymentMethod: "Credit Card",
+    transactionId: "TXN-2024-006001",
   },
   {
-    id: '2',
-    invoiceNumber: 'INV-2024-005',
-    description: 'Monthly subscription payment',
+    id: "2",
+    invoiceNumber: "INV-2024-005",
+    description: "Monthly subscription payment",
     amount: 1500.0,
-    date: '2024-05-30',
-    status: 'Paid',
-    paymentMethod: 'Bank Transfer',
-    transactionId: 'TXN-2024-005001',
+    date: "2024-05-30",
+    status: "Paid",
+    paymentMethod: "Bank Transfer",
+    transactionId: "TXN-2024-005001",
   },
   {
-    id: '3',
-    invoiceNumber: 'INV-2024-004',
-    description: 'Monthly subscription payment',
+    id: "3",
+    invoiceNumber: "INV-2024-004",
+    description: "Monthly subscription payment",
     amount: 1500.0,
-    date: '2024-04-28',
-    status: 'Paid',
-    paymentMethod: 'Credit Card',
-    transactionId: 'TXN-2024-004001',
+    date: "2024-04-28",
+    status: "Paid",
+    paymentMethod: "Credit Card",
+    transactionId: "TXN-2024-004001",
   },
   {
-    id: '4',
-    invoiceNumber: 'INV-2024-003',
-    description: 'Monthly subscription payment',
+    id: "4",
+    invoiceNumber: "INV-2024-003",
+    description: "Monthly subscription payment",
     amount: 1500.0,
-    date: '2024-03-30',
-    status: 'Paid',
-    paymentMethod: 'Bank Transfer',
-    transactionId: 'TXN-2024-003001',
+    date: "2024-03-30",
+    status: "Paid",
+    paymentMethod: "Bank Transfer",
+    transactionId: "TXN-2024-003001",
   },
   {
-    id: '5',
-    invoiceNumber: 'INV-2024-002',
-    description: 'Monthly subscription payment',
+    id: "5",
+    invoiceNumber: "INV-2024-002",
+    description: "Monthly subscription payment",
     amount: 1500.0,
-    date: '2024-02-25',
-    status: 'Paid',
-    paymentMethod: 'Credit Card',
-    transactionId: 'TXN-2024-002001',
+    date: "2024-02-25",
+    status: "Paid",
+    paymentMethod: "Credit Card",
+    transactionId: "TXN-2024-002001",
   },
   {
-    id: '6',
-    invoiceNumber: 'INV-2024-001',
-    description: 'Monthly subscription payment',
+    id: "6",
+    invoiceNumber: "INV-2024-001",
+    description: "Monthly subscription payment",
     amount: 1500.0,
-    date: '2024-01-28',
-    status: 'Paid',
-    paymentMethod: 'Credit Card',
-    transactionId: 'TXN-2024-001001',
+    date: "2024-01-28",
+    status: "Paid",
+    paymentMethod: "Credit Card",
+    transactionId: "TXN-2024-001001",
   },
   {
-    id: '7',
-    invoiceNumber: 'INV-2023-012',
-    description: 'December subscription payment',
+    id: "7",
+    invoiceNumber: "INV-2023-012",
+    description: "December subscription payment",
     amount: 1500.0,
-    date: '2023-12-28',
-    status: 'Paid',
-    paymentMethod: 'Bank Transfer',
-    transactionId: 'TXN-2023-012001',
+    date: "2023-12-28",
+    status: "Paid",
+    paymentMethod: "Bank Transfer",
+    transactionId: "TXN-2023-012001",
   },
   {
-    id: '8',
-    invoiceNumber: 'INV-2023-011',
-    description: 'November subscription payment',
+    id: "8",
+    invoiceNumber: "INV-2023-011",
+    description: "November subscription payment",
     amount: 1500.0,
-    date: '2023-11-25',
-    status: 'Paid',
-    paymentMethod: 'Credit Card',
-    transactionId: 'TXN-2023-011001',
+    date: "2023-11-25",
+    status: "Paid",
+    paymentMethod: "Credit Card",
+    transactionId: "TXN-2023-011001",
   },
 ];
 
@@ -210,7 +214,7 @@ export const getInvoices = async (filters = {}) => {
     // Mock implementation
     return mockInvoices;
   } catch (error) {
-    console.error('Error fetching invoices:', error);
+    console.error("Error fetching invoices:", error);
     throw error;
   }
 };
@@ -224,7 +228,7 @@ export const getInvoiceById = async (invoiceId) => {
     // Mock implementation
     return mockInvoices.find((inv) => inv.id === invoiceId);
   } catch (error) {
-    console.error('Error fetching invoice:', error);
+    console.error("Error fetching invoice:", error);
     throw error;
   }
 };
@@ -238,7 +242,7 @@ export const getPaymentHistory = async (filters = {}) => {
     // Mock implementation
     return mockPaymentHistory;
   } catch (error) {
-    console.error('Error fetching payment history:', error);
+    console.error("Error fetching payment history:", error);
     throw error;
   }
 };
@@ -252,10 +256,12 @@ export const downloadInvoice = async (invoiceId) => {
     // return response.data;
 
     // Mock implementation
-    alert(`Download invoice ${invoiceId} functionality to be implemented with backend`);
+    alert(
+      `Download invoice ${invoiceId} functionality to be implemented with backend`,
+    );
     return null;
   } catch (error) {
-    console.error('Error downloading invoice:', error);
+    console.error("Error downloading invoice:", error);
     throw error;
   }
 };
@@ -270,16 +276,16 @@ export const getBillingStats = async () => {
     return {
       totalInvoices: mockInvoices.length,
       totalRevenue: mockInvoices.reduce((sum, inv) => sum + inv.amount, 0),
-      paidInvoices: mockInvoices.filter((inv) => inv.status === 'Paid').length,
+      paidInvoices: mockInvoices.filter((inv) => inv.status === "Paid").length,
       pendingAmount: mockInvoices
-        .filter((inv) => inv.status === 'Pending')
+        .filter((inv) => inv.status === "Pending")
         .reduce((sum, inv) => sum + inv.amount, 0),
       overdueAmount: mockInvoices
-        .filter((inv) => inv.status === 'Overdue')
+        .filter((inv) => inv.status === "Overdue")
         .reduce((sum, inv) => sum + inv.amount, 0),
     };
   } catch (error) {
-    console.error('Error fetching billing stats:', error);
+    console.error("Error fetching billing stats:", error);
     throw error;
   }
 };
@@ -291,10 +297,12 @@ export const updateInvoiceStatus = async (invoiceId, status) => {
     // return response.data;
 
     // Mock implementation
-    alert(`Update invoice ${invoiceId} status to ${status} - functionality to be implemented with backend`);
+    alert(
+      `Update invoice ${invoiceId} status to ${status} - functionality to be implemented with backend`,
+    );
     return null;
   } catch (error) {
-    console.error('Error updating invoice status:', error);
+    console.error("Error updating invoice status:", error);
     throw error;
   }
 };
@@ -306,12 +314,12 @@ export const recordPayment = async (invoiceId, paymentData) => {
     // return response.data;
 
     // Mock implementation
-    alert(`Record payment for invoice ${invoiceId} - functionality to be implemented with backend`);
+    alert(
+      `Record payment for invoice ${invoiceId} - functionality to be implemented with backend`,
+    );
     return null;
   } catch (error) {
-    console.error('Error recording payment:', error);
+    console.error("Error recording payment:", error);
     throw error;
   }
 };
-
-
