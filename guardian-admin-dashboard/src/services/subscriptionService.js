@@ -1,18 +1,3 @@
-import axios from 'axios';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-
-const subscriptionAPI = axios.create({
-  baseURL: `${API_BASE_URL}/subscription`,
-});
-
-subscriptionAPI.interceptors.request.use((config) => {
-  const token = localStorage.getItem('authToken');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
 
 const mockInvoices = [
   {
@@ -219,7 +204,7 @@ const mockPaymentHistory = [
 export const getInvoices = async (filters = {}) => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.get('/invoices', { params: filters });
+    // const response = await api.get(BILLING_PATH + '/invoices', { params: filters });
     // return response.data;
 
     // Mock implementation
@@ -233,7 +218,7 @@ export const getInvoices = async (filters = {}) => {
 export const getInvoiceById = async (invoiceId) => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.get(`/invoices/${invoiceId}`);
+    // const response = await api.get(BILLING_PATH + `/invoices/${invoiceId}`);
     // return response.data;
 
     // Mock implementation
@@ -247,7 +232,7 @@ export const getInvoiceById = async (invoiceId) => {
 export const getPaymentHistory = async (filters = {}) => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.get('/payments', { params: filters });
+    // const response = await api.get(BILLING_PATH + '/payments', { params: filters });
     // return response.data;
 
     // Mock implementation
@@ -261,7 +246,7 @@ export const getPaymentHistory = async (filters = {}) => {
 export const downloadInvoice = async (invoiceId) => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.get(`/invoices/${invoiceId}/download`, {
+    // const response = await api.get(BILLING_PATH + `/invoices/${invoiceId}/download`, {
     //   responseType: 'blob',
     // });
     // return response.data;
@@ -278,7 +263,7 @@ export const downloadInvoice = async (invoiceId) => {
 export const getBillingStats = async () => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.get('/stats');
+    // const response = await api.get(BILLING_PATH + '/stats');
     // return response.data;
 
     // Mock implementation
@@ -302,7 +287,7 @@ export const getBillingStats = async () => {
 export const updateInvoiceStatus = async (invoiceId, status) => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.patch(`/invoices/${invoiceId}`, { status });
+    // const response = await api.patch(BILLING_PATH + `/invoices/${invoiceId}`, { status });
     // return response.data;
 
     // Mock implementation
@@ -317,7 +302,7 @@ export const updateInvoiceStatus = async (invoiceId, status) => {
 export const recordPayment = async (invoiceId, paymentData) => {
   try {
     // Uncomment the line below when backend is ready
-    // const response = await billingAPI.post(`/invoices/${invoiceId}/payment`, paymentData);
+    // const response = await api.post(BILLING_PATH + `/invoices/${invoiceId}/payment`, paymentData);
     // return response.data;
 
     // Mock implementation
@@ -329,4 +314,4 @@ export const recordPayment = async (invoiceId, paymentData) => {
   }
 };
 
-export default subscriptionAPI;
+
