@@ -41,7 +41,7 @@ private fun calculateAge(
         val currentDate = LocalDate.now()
         Period.between(birthDate, currentDate).years
     } catch (e: Exception) {
-        println("Error parsing date of birth: ${e.message}")
+        println("Error parsing date of birth")
         defaultAge // Or throw an exception
     }
 }
