@@ -6,9 +6,12 @@ import android.security.keystore.UserNotAuthenticatedException
 import com.google.gson.Gson
 import deakin.gopher.guardian.model.register.User
 import java.lang.reflect.Type
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
 
 object SessionManager {
-    private const val PREF_NAME = "LoginPref"
+    private const val PREF_NAME = "EncryptedLoginPref"
+    private const val OLD_PREF_NAME = "LoginPref"
     private const val IS_LOGIN = "IsLoggedIn"
     private const val KEY_CURRENT_USER: String = "KEY_CURRENT_USER"
     private const val KEY_TOKEN: String = "KEY_TOKEN"
@@ -18,7 +21,20 @@ object SessionManager {
     private lateinit var editor: SharedPreferences.Editor
 
     fun init(context: Context) {
-        pref = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        val masterKey = MasterKey.Builder(context)
+            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+            .build()
+
+        pref = EncryptedSharedPreferences.create(
+            context,
+            PREF_NAME,
+            masterKey,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        )
+
+        context.deleteSharedPreferences(OLD_PREF_NAME)
+
         editor = pref.edit()
     }
 
