@@ -24,10 +24,10 @@ class HeartRateDataService : FireStoreDataService() {
                 ),
             )
             .addOnSuccessListener {
-                Log.v(dataServiceName, "Created HeartRate $heartRate")
+                Log.v(dataServiceName, "Heart rate record created successfully")
             }
-            .addOnFailureListener { e ->
-                Log.e(dataServiceName, "Failed to create heartRate $heartRate: $e")
+            .addOnFailureListener {
+                Log.e(dataServiceName, "Failed to create heart rate record")
             }
     }
 

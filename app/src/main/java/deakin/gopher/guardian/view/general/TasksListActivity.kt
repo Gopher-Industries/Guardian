@@ -207,19 +207,13 @@ class TasksListActivity : AppCompatActivity() {
                         showSuccessState()
                         filterAndDisplayTasks()
                         Log.d("TasksList", "Adapter item count: ${taskListAdapter?.itemCount}")
-                        if (allTasks.isNotEmpty()) {
-                            Log.d(
-                                "TasksList",
-                                "First task ID: ${allTasks[0].taskId}, Title: ${allTasks[0].title}, Status: ${allTasks[0].status}",
-                            )
-                        }
                     }
                 } else {
                     Log.w("TasksListActivity", "Backend GET tasks returned ${response.code()}, falling back to Firebase if available")
                     fetchDataFromFirebaseFallback()
                 }
             } catch (e: Exception) {
-                Log.e("TasksListActivity", "Error loading tasks from backend: ${e.localizedMessage}", e)
+                Log.e("TasksListActivity", "Error loading tasks from backend")
                 fetchDataFromFirebaseFallback()
             }
         }
