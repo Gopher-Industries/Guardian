@@ -14,7 +14,6 @@ import com.google.android.material.navigation.NavigationView
 import deakin.gopher.guardian.view.general.DrawerNavigationHelper
 
 class TrainingActivity : AppCompatActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -37,9 +36,10 @@ class TrainingActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main),
         ) { view, insets ->
-            val systemBars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars(),
-            )
+            val systemBars =
+                insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars(),
+                )
 
             view.setPadding(
                 systemBars.left,
@@ -74,6 +74,11 @@ class TrainingActivity : AppCompatActivity() {
         findViewById<View>(R.id.cardModule3).setOnClickListener {
             openModule3()
         }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 
     private fun openModule1() {
