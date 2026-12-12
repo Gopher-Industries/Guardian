@@ -18,6 +18,7 @@ export const ADMIN_NAV_ITEMS = [
     path: "/dashboard/locations",
     roles: ["admin"],
   },
+  { id: "subscription", label: "Subscription", path: "/dashboard/subscription", roles: ["admin"] },
   { id: "patients", label: "Patients", path: "/dashboard/patients", roles: ["admin", "doctor", "nurse","caretaker"] },
   {
   id: "patient-overview",

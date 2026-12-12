@@ -17,6 +17,7 @@ import TaskManagementPage from "./pages/TaskManagementPage";
 import LogsManagementPage from "./pages/LogsManagementPage";
 import ReportsPage from "./pages/ReportsPage";
 import SettingsPage from "./pages/SettingsPage";
+import SubscriptionPage from "./pages/SubscriptionPage";
 import DoctorAssignmentsPage from "./pages/DoctorAssignmentsPage";
 import PatientOverviewPage from "./pages/PatientOverviewPage";
 import DoctorConsultationPage from "./pages/DoctorConsultationPage";
@@ -213,6 +214,10 @@ element={
         />
 
    
+        <Route
+          path="subscription"
+          element={<RequireRole allowed={["admin"]}><SubscriptionPage /></RequireRole>}
+        />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="logs-management" element={<LogsManagementPage />} />
 
