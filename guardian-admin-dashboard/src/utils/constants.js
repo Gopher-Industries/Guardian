@@ -18,18 +18,18 @@ export const ADMIN_NAV_ITEMS = [
     path: "/dashboard/locations",
     roles: ["admin"],
   },
-  { id: "patients", label: "Patients", path: "/dashboard/patients", roles: ["admin", "doctor", "nurse","caretaker"] },
+  { id: "patients", label: "Patients", path: "/dashboard/patients", roles: ["admin", "doctor", "nurse"] },
   {
   id: "patient-overview",
   label: "Patient Overview",
   path: "/dashboard/patient-overview", 
-  roles: ["admin", "doctor", "nurse","caretaker"]
+  roles: ["admin", "doctor", "nurse"]
 },
   {
     id: "task-management",
     label: "Task Management",
     path: "/dashboard/task-management",
-    roles: ["admin", "doctor", "nurse","caretaker"]
+    roles: ["admin", "doctor", "nurse"]
   },
 
   {
@@ -51,9 +51,9 @@ export const ADMIN_NAV_ITEMS = [
   roles: ["admin"],
 },
   
-  { id: "nurse-roster", label: "Staff Roster", path: "/dashboard/nurse-roster",roles: ["admin", "doctor", "nurse","caretaker"] },
+  { id: "nurse-roster", label: "Staff Roster", path: "/dashboard/nurse-roster",roles: ["admin", "doctor", "nurse"] },
   { id: "receptionist", label: "Receptionist", path: "/dashboard/receptionist",roles: ["admin", "doctor", "nurse","caretaker"]  },
-  { id: "support-ticket", label: "Support Ticket", path: "/dashboard/support-ticket", roles: ["admin", "doctor", "nurse","caretaker"] },
+  { id: "support-ticket", label: "Support Ticket", path: "/dashboard/support-ticket", roles: ["admin", "doctor", "nurse"] },
   { id: "reports", label: "Reports", path: "/dashboard/reports", roles: ["admin"]  },
   {
   id: "email-templates",
