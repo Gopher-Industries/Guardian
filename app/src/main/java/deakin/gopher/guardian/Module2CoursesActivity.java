@@ -29,8 +29,7 @@ public class Module2CoursesActivity extends AppCompatActivity {
 
     medicationSafety.setOnClickListener(
         v -> {
-          Intent intent =
-              new Intent(Module2CoursesActivity.this, MedicationSafetyActivity.class);
+          Intent intent = new Intent(Module2CoursesActivity.this, MedicationSafetyActivity.class);
           startActivity(intent);
         });
   }
