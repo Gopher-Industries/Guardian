@@ -6,6 +6,7 @@ import DashboardHome from "./pages/DashboardHome";
 
 import AdminLayout from "./layout/AdminLayout";
 import { getAuthToken, getAdminUser } from "./utils/storage";
+import { TASK_AND_ROSTER_ROLES } from "./utils/constants";
 import StaffManagementPage from "./pages/StaffManagementPage";
 import LocationPage from "./pages/LocationPage";
 import OrgAssignmentPage from "./pages/OrgAssignmentPage";
@@ -128,7 +129,7 @@ element={
         <Route
           path="task-management"
           element={
-            <RequireRole allowed={["admin", "doctor", "nurse"]}>
+            <RequireRole allowed={TASK_AND_ROSTER_ROLES}>
               <TaskManagementPage />
             </RequireRole>
           }
@@ -137,7 +138,7 @@ element={
         <Route
           path="nurse-roster"
           element={
-            <RequireRole allowed={["admin", "doctor", "nurse"]}>
+            <RequireRole allowed={TASK_AND_ROSTER_ROLES}>
               <NurseRosterPage />
             </RequireRole>
           }

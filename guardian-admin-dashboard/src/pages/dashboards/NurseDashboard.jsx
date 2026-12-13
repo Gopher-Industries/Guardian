@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAdminUser } from "../../utils/storage";
+import { TASK_AND_ROSTER_ROLES } from "../../utils/constants";
 
 export default function NurseDashboard() {
   const dashboardPreferences = useMemo(() => {
@@ -148,31 +149,33 @@ export default function NurseDashboard() {
               </p>
             </div>
 
-            <div className="hero-banner-actions">
-              <Link
-                to="/dashboard/task-management"
-                className="hero-link-card"
-              >
-                <ListTodo size={18} />
-                <div>
-                  <strong>Task Management</strong>
-                  <span>View tasks assigned to you</span>
-                </div>
-                <ArrowRight size={16} />
-              </Link>
+            {TASK_AND_ROSTER_ROLES.includes(user?.role) && (
+              <div className="hero-banner-actions">
+                <Link
+                  to="/dashboard/task-management"
+                  className="hero-link-card"
+                >
+                  <ListTodo size={18} />
+                  <div>
+                    <strong>Task Management</strong>
+                    <span>View tasks assigned to you</span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
 
-              <Link
-                to="/dashboard/nurse-roster"
-                className="hero-link-card"
-              >
-                <ClipboardList size={18} />
-                <div>
-                  <strong>Nurse Roster</strong>
-                  <span>Check your shift schedule</span>
-                </div>
-                <ArrowRight size={16} />
-              </Link>
-            </div>
+                <Link
+                  to="/dashboard/nurse-roster"
+                  className="hero-link-card"
+                >
+                  <ClipboardList size={18} />
+                  <div>
+                    <strong>Nurse Roster</strong>
+                    <span>Check your shift schedule</span>
+                  </div>
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            )}
           </div>
         </motion.section>
       )}
