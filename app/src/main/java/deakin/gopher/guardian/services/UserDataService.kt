@@ -21,10 +21,10 @@ class UserDataService : FireStoreDataService() {
             ),
         )
             .addOnSuccessListener {
-                Log.v(dataServiceName, "Created User $userId")
+                Log.v(dataServiceName, "User created successfully")
             }
-            .addOnFailureListener { e ->
-                Log.e(dataServiceName, "Failed to create user $userId: $e")
+            .addOnFailureListener {
+                Log.e(dataServiceName, "Failed to create user")
             }
     }
 }

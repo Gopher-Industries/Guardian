@@ -142,6 +142,14 @@ element={
             </RequireRole>
           }
         />
+        <Route
+          path="receptionist"
+          element={
+          <RequireRole allowed={["admin", "doctor", "nurse", "caretaker"]}>
+            <ReceptionistPage />
+          </RequireRole>
+          }
+        />
 
         <Route
           path="support-ticket"

@@ -1,6 +1,7 @@
 package deakin.gopher.guardian.services.api
 
 import com.google.gson.GsonBuilder
+import deakin.gopher.guardian.BuildConfig
 import deakin.gopher.guardian.model.register.User
 import deakin.gopher.guardian.model.register.UserDeserializer
 import okhttp3.OkHttpClient
@@ -24,7 +25,12 @@ object RetrofitClient {
     private val client = OkHttpClient()
     private val interceptor =
         HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+            level =
+                if (BuildConfig.DEBUG) {
+                    HttpLoggingInterceptor.Level.BODY
+                } else {
+                    HttpLoggingInterceptor.Level.NONE
+                }
             redactHeader("Authorization")
         }
     private val clientBuilder = client.newBuilder().addInterceptor(interceptor)
