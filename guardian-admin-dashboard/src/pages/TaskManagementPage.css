@@ -689,3 +689,16 @@
   font-size: 0.72rem;
   color: var(--text-muted);
 }
+
+.task-due-date-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.task-due-date-cell .task-overdue-badge {
+  position: static;
+  margin-left: 0;
+  max-width: 100%;
+}
