@@ -94,6 +94,9 @@ class FallDetectionActivity : AppCompatActivity(), Player.Listener {
         )
 
         createNotificationChannel()
+
+        binding = ActivityFallDetectionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         setPlayer()
         loadAndPrepareVideo()
         initClearButton()
