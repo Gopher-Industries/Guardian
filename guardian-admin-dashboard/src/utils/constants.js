@@ -1,16 +1,22 @@
+
 export const ADMIN_NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard", path: "/dashboard", roles: ["admin", "doctor", "nurse","caretaker"] },
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    path: "/dashboard",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
   {
     id: "staff-management",
     label: "Staff Management",
-    path: "/dashboard/staff-management", 
-    roles: ["admin"]
+    path: "/dashboard/staff-management",
+    roles: ["admin"],
   },
   {
     id: "org-assignment",
     label: "Organisation",
-    path: "/dashboard/org-assignment", 
-    roles: ["admin"] 
+    path: "/dashboard/org-assignment",
+    roles: ["admin"],
   },
   {
     id: "locations",
@@ -18,50 +24,81 @@ export const ADMIN_NAV_ITEMS = [
     path: "/dashboard/locations",
     roles: ["admin"],
   },
-  { id: "patients", label: "Patients", path: "/dashboard/patients", roles: ["admin", "doctor", "nurse","caretaker"] },
   {
-  id: "patient-overview",
-  label: "Patient Overview",
-  path: "/dashboard/patient-overview", 
-  roles: ["admin", "doctor", "nurse","caretaker"]
-},
+    id: "patients",
+    label: "Patients",
+    path: "/dashboard/patients",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
+  {
+    id: "patient-overview",
+    label: "Patient Overview",
+    path: "/dashboard/patient-overview",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
   {
     id: "task-management",
     label: "Task Management",
     path: "/dashboard/task-management",
-    roles: ["admin", "doctor", "nurse","caretaker"]
+    roles: ["admin", "doctor", "nurse", "caretaker"],
   },
 
+  // FIX: Logs Management is visible to administrators only.
   {
     id: "logs-management",
     label: "Logs Management",
     path: "/dashboard/logs-management",
+    roles: ["admin"],
   },
 
   {
-  id: "doctor-assignments",
-  label: "Doctor Assignments",
-  path: "/dashboard/doctor-assignments",
-  roles: ["admin", "doctor"]
+    id: "doctor-assignments",
+    label: "Doctor Assignments",
+    path: "/dashboard/doctor-assignments",
+    roles: ["admin", "doctor"],
   },
   {
-  id: "pending-approvals",
-  label: "Pending Approvals",
-  path: "/dashboard/pending-approvals",
-  roles: ["admin"],
-},
-  
-  { id: "nurse-roster", label: "Staff Roster", path: "/dashboard/nurse-roster",roles: ["admin", "doctor", "nurse","caretaker"] },
-  { id: "receptionist", label: "Receptionist", path: "/dashboard/receptionist",roles: ["admin", "doctor", "nurse","caretaker"]  },
-  { id: "support-ticket", label: "Support Ticket", path: "/dashboard/support-ticket", roles: ["admin", "doctor", "nurse","caretaker"] },
-  { id: "reports", label: "Reports", path: "/dashboard/reports", roles: ["admin"]  },
-  {
-  id: "email-templates",
-  label: "Email Templates",
-  path: "/dashboard/email-templates",
-  roles: ["admin"]
+    id: "pending-approvals",
+    label: "Pending Approvals",
+    path: "/dashboard/pending-approvals",
+    roles: ["admin"],
   },
-  { id: "settings", label: "Settings", path: "/dashboard/settings", roles: ["admin", "doctor", "nurse","caretaker"] },
+  {
+    id: "nurse-roster",
+    label: "Staff Roster",
+    path: "/dashboard/nurse-roster",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
+  {
+    id: "receptionist",
+    label: "Receptionist",
+    path: "/dashboard/receptionist",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
+  {
+    id: "support-ticket",
+    label: "Support Ticket",
+    path: "/dashboard/support-ticket",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    path: "/dashboard/reports",
+    roles: ["admin"],
+  },
+  {
+    id: "email-templates",
+    label: "Email Templates",
+    path: "/dashboard/email-templates",
+    roles: ["admin"],
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    path: "/dashboard/settings",
+    roles: ["admin", "doctor", "nurse", "caretaker"],
+  },
   {
     id: "emotion-recognition",
     label: "Emotion Recognition",
@@ -69,6 +106,7 @@ export const ADMIN_NAV_ITEMS = [
     roles: ["admin", "doctor", "nurse", "caretaker"],
   },
 ];
+
 export const DASHBOARD_STATS = [
   {
     title: "Patients",
@@ -156,28 +194,28 @@ export const STORAGE_KEYS = {
 };
 
 export const ROLE_OPTIONS = [
-  { value: 'doctor', label: 'Doctor' },
-  { value: 'nurse', label: 'Nurse' },
-  { value: 'caretaker', label: 'Caretaker' },
+  { value: "doctor", label: "Doctor" },
+  { value: "nurse", label: "Nurse" },
+  { value: "caretaker", label: "Caretaker" },
 ];
 
 export const TICKET_ISSUE_TYPE_OPTIONS = [
-  { value: 'technical', label: 'Technical' },
-  { value: 'billing', label: 'Billing' },
-  { value: 'general', label: 'General' },
-  { value: 'feature_request', label: 'Feature Request' },
+  { value: "technical", label: "Technical" },
+  { value: "billing", label: "Billing" },
+  { value: "general", label: "General" },
+  { value: "feature_request", label: "Feature Request" },
 ];
 
 export const TICKET_PRIORITY_OPTIONS = [
-  { value: 'low', label: 'Low' },
-  { value: 'medium', label: 'Medium' },
-  { value: 'high', label: 'High' },
-  { value: 'critical', label: 'Critical' },
+  { value: "low", label: "Low" },
+  { value: "medium", label: "Medium" },
+  { value: "high", label: "High" },
+  { value: "critical", label: "Critical" },
 ];
 
 export const TICKET_STATUS_OPTIONS = [
-  { value: 'open', label: 'Open' },
-  { value: 'in_progress', label: 'In Progress' },
-  { value: 'resolved', label: 'Resolved' },
-  { value: 'closed', label: 'Closed' },
+  { value: "open", label: "Open" },
+  { value: "in_progress", label: "In Progress" },
+  { value: "resolved", label: "Resolved" },
+  { value: "closed", label: "Closed" },
 ];
