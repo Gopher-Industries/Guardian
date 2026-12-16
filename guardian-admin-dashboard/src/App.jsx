@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import LoginPage from "./pages/LoginPage";
@@ -6,6 +7,7 @@ import DashboardHome from "./pages/DashboardHome";
 
 import AdminLayout from "./layout/AdminLayout";
 import { getAuthToken, getAdminUser } from "./utils/storage";
+
 import StaffManagementPage from "./pages/StaffManagementPage";
 import LocationPage from "./pages/LocationPage";
 import OrgAssignmentPage from "./pages/OrgAssignmentPage";
@@ -25,9 +27,10 @@ import PendingApprovalsPage from "./pages/PendingApprovalsPage";
 import RegistrationDashboard from "./pages/dashboards/RegistrationDashboard";
 import EmailTemplatesPage from "./pages/EmailTemplatesPage";
 import RegisterPage from "./pages/RegisterPage";
-import "./App.css";
 import EmotionRecognitionPage from "./pages/EmotionRecognitionPage";
-  
+
+import "./App.css";
+
 function RequireAuth({ children }) {
   const token = getAuthToken();
 
@@ -61,6 +64,7 @@ export default function App() {
         path="/forgot-password"
         element={<ForgotPasswordPage />}
       />
+
       <Route path="/register" element={<RegisterPage />} />
 
       <Route
@@ -80,8 +84,9 @@ export default function App() {
               <StaffManagementPage />
             </RequireRole>
           }
-         />
-           <Route
+        />
+
+        <Route
           path="locations"
           element={
             <RequireRole allowed={["admin"]}>
@@ -90,7 +95,6 @@ export default function App() {
           }
         />
 
- 
         <Route
           path="org-assignment"
           element={
@@ -118,13 +122,15 @@ export default function App() {
           }
         />
 
- <Route
-path="patients/:patientId/consultation" 
-element={
-  <RequireRole allowed={["admin", "doctor", "nurse"]}>
-  <DoctorConsultationPage />
-</RequireRole>}
-/>
+        <Route
+          path="patients/:patientId/consultation"
+          element={
+            <RequireRole allowed={["admin", "doctor", "nurse"]}>
+              <DoctorConsultationPage />
+            </RequireRole>
+          }
+        />
+
         <Route
           path="task-management"
           element={
@@ -142,12 +148,13 @@ element={
             </RequireRole>
           }
         />
+
         <Route
           path="receptionist"
           element={
-          <RequireRole allowed={["admin", "doctor", "nurse", "caretaker"]}>
-            <ReceptionistPage />
-          </RequireRole>
+            <RequireRole allowed={["admin", "doctor", "nurse", "caretaker"]}>
+              <ReceptionistPage />
+            </RequireRole>
           }
         />
 
@@ -168,6 +175,7 @@ element={
             </RequireRole>
           }
         />
+
         <Route
           path="doctor-assignments"
           element={
@@ -196,14 +204,15 @@ element={
         />
 
         <Route
-  path="registration-dashboard"
-  element={
-    <RequireRole allowed={["admin"]}>
-      <RegistrationDashboard />
-    </RequireRole>
-  }
-/>
-          <Route
+          path="registration-dashboard"
+          element={
+            <RequireRole allowed={["admin"]}>
+              <RegistrationDashboard />
+            </RequireRole>
+          }
+        />
+
+        <Route
           path="email-templates"
           element={
             <RequireRole allowed={["admin"]}>
@@ -212,9 +221,20 @@ element={
           }
         />
 
-   
-        <Route path="settings" element={<SettingsPage />} />
-        <Route path="logs-management" element={<LogsManagementPage />} />
+        <Route
+          path="settings"
+          element={<SettingsPage />}
+        />
+
+        {/* FIX: Logs Management restricted to administrators only */}
+        <Route
+          path="logs-management"
+          element={
+            <RequireRole allowed={["admin"]}>
+              <LogsManagementPage />
+            </RequireRole>
+          }
+        />
 
         {/* Catches unmatched paths within /dashboard */}
         <Route path="*" element={<StatusPage type={404} />} />
