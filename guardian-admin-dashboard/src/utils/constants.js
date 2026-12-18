@@ -150,6 +150,8 @@ export const NURSE_DASHBOARD_STATS = [
   },
 ];
 
+export const TASK_AND_ROSTER_ROLES = Object.freeze(["admin", "doctor", "nurse"]);
+
 export const STORAGE_KEYS = {
   token: "guardian_admin_token",
   user: "guardian_admin_user",
