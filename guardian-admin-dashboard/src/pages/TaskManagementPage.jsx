@@ -799,15 +799,17 @@ export default function TaskManagementPage() {
                       <td>{formatDateOfBirth(task.patientDob)}</td>
                       <td>{getAssigneeLabel(task)}</td>
                       <td>
-                        <span className={overdue ? "task-due-date-overdue" : ""}>
-                          {formatTableDate(task.dueDate)}
-                        </span>
-                        {overdue ? (
-                          <span className="task-overdue-badge">
-                            <AlertTriangle size={12} />
-                            Overdue
+                        <div className="task-due-date-cell">
+                          <span className={overdue ? "task-due-date-overdue" : ""}>
+                            {formatTableDate(task.dueDate)}
                           </span>
-                        ) : null}
+                          {overdue ? (
+                            <span className="task-overdue-badge">
+                              <AlertTriangle size={12} />
+                              Overdue
+                            </span>
+                          ) : null}
+                        </div>
                       </td>
                       <td>
                         <span className={`task-pill ${getPriorityClass(task.priority)}`}>
