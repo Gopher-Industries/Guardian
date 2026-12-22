@@ -76,6 +76,11 @@ class TrainingActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
+    }
+
     private fun openModule1() {
         startActivity(Intent(this, Module1CoursesActivity::class.java))
     }

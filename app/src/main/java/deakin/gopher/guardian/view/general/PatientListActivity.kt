@@ -429,9 +429,7 @@ class PatientListActivity : BaseActivity() {
 
                     fetchPatients()
                 } else {
-                    showMessage(
-                        "Failed to delete patient",
-                    )
+                    showMessage("Failed to delete patient")
                 }
             }
         }
