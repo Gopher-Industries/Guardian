@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   Bell,
+  CreditCard,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -31,6 +32,7 @@ const iconMap = {
   "task-management": ListTodo,
   "logs-management": ClipboardList,
   reports: Bell,
+  "patient-billing": CreditCard,
   "email-templates": Mail,
   settings: Settings,
   "pending-approvals": UserCheck,

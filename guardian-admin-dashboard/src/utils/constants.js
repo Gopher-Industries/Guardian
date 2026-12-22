@@ -1,3 +1,6 @@
+export const PATIENT_BILLING_ENABLED = import.meta.env?.VITE_PATIENT_BILLING_ENABLED === "true";
+export const PATIENT_BILLING_ROLES = ["admin"];
+
 export const ADMIN_NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", path: "/dashboard", roles: ["admin", "doctor", "nurse","caretaker"] },
   {
@@ -55,6 +58,12 @@ export const ADMIN_NAV_ITEMS = [
   { id: "receptionist", label: "Receptionist", path: "/dashboard/receptionist",roles: ["admin", "doctor", "nurse","caretaker"]  },
   { id: "support-ticket", label: "Support Ticket", path: "/dashboard/support-ticket", roles: ["admin", "doctor", "nurse","caretaker"] },
   { id: "reports", label: "Reports", path: "/dashboard/reports", roles: ["admin"]  },
+  ...(PATIENT_BILLING_ENABLED ? [{
+    id: "patient-billing",
+    label: "Patient Billing",
+    path: "/dashboard/patient-billing",
+    roles: PATIENT_BILLING_ROLES,
+  }] : []),
   {
   id: "email-templates",
   label: "Email Templates",

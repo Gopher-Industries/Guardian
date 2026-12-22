@@ -9,6 +9,8 @@ import { getAuthToken, getAdminUser } from "./utils/storage";
 import StaffManagementPage from "./pages/StaffManagementPage";
 import LocationPage from "./pages/LocationPage";
 import OrgAssignmentPage from "./pages/OrgAssignmentPage";
+import PatientBilling from "./pages/PatientBilling";
+import { PATIENT_BILLING_ROLES } from "./utils/constants";
 import PatientsPage from "./pages/PatientsPage";
 import NurseRosterPage from "./pages/NurseRosterPage";
 import ReceptionistPage from "./pages/ReceptionistPage";
@@ -177,6 +179,14 @@ element={
           }
         />
 
+        <Route
+          path="patient-billing"
+          element={
+            <RequireRole allowed={PATIENT_BILLING_ROLES}>
+              <PatientBilling />
+            </RequireRole>
+          }
+        />
         <Route
           path="reports"
           element={
